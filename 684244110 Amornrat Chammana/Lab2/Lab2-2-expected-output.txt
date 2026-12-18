@@ -1,0 +1,74 @@
+============================================================
+Lab 2-2 -- Functions, Sequences, Summations, Matrices
+============================================================
+
+=== ACTIVITY 1: FUNCTIONS (Section 2.3) ===
+  domain = {1,2,3}, codomain = {2,4,6}
+  f = {1->2,2->4,3->6}
+  g = {2->10,4->20,6->30}
+
+  [PASS] Function (well-defined): f: {1,2,3} -> {2,4,6} = {1->2,2->4,3->6} gives each input exactly one image
+  [PASS] Range: range(f) = {2,4,6} is a subset of {2,4,6}
+  [PASS] Injective (one-to-one): f(1)=2, f(2)=4, f(3)=6 are distinct, so f(x)=f(y) => x=y
+  [PASS] Surjective (onto): every element of {2,4,6} is hit by f
+  [PASS] Bijective: f is injective AND surjective onto the declared codomain
+  [PASS] Inverse: f^-1 = {2->1,4->2,6->3}; f^-1 o f = identity on domain and f o f^-1 = identity on codomain
+  [PASS] Composition: (g o f)(x) = g(f(x)) = {1->10,2->20,3->30}; e.g. (g o f)(1) = g(2) = 10
+  [PASS] Floor and ceiling: floor(-2.3) = -3 and ceil(-2.3) = -2
+  [PASS] Identity function: id(x) = x on {1,2,3}; f o id = f
+  [PASS] Image of a subset: f({1,3}) = {2,6} subset of range(f)
+  [PASS] Counterexample (not injective / not surjective): h = {1->2,2->2,3->4}: h(1)=h(2)=2 so not injective; 6 has no preimage so not surjective
+  Map limitation: std::map cannot store two outputs for one key; a general relation must use e.g. vector<pair<int,int>>.
+
+=== ACTIVITY 2: SEQUENCES (Section 2.4) ===
+  n :  0  1  2  3  4  5
+  arithmetic a_n = 2+3n   : 2 5 8 11 14 17 
+  geometric  a_n = 2^n    : 1 2 4 8 16 32 
+  Fibonacci  F_n (recursive): 0 1 1 2 3 5 
+
+  [PASS] Explicit sequence (arithmetic): a_n = 2+3n gives {2,5,8,11,14,17}
+  [PASS] Explicit sequence (geometric): a_n = 2^n gives {1,2,4,8,16,32}
+  [PASS] Recursive sequence (Fibonacci): F_0=0, F_1=1, F_n=F_(n-1)+F_(n-2) gives {0,1,1,2,3,5}
+  Explicit vs recursive / overflow: Closed forms give a_n directly; recursion builds from previous terms. Integer sequences overflow a fixed-width type (e.g. 2^31 exceeds int).
+
+=== ACTIVITY 3: SUMMATIONS (Section 2.4), n = 5 ===
+  [PASS] Sum of first n integers: sum k, k=1..n = n(n+1)/2 -> loop = 15, closed form = 15
+  [PASS] Sum of squares: sum k^2, k=1..n = n(n+1)(2n+1)/6 -> loop = 55, closed form = 55
+  [PASS] Sum of cubes: sum k^3, k=1..n = [n(n+1)/2]^2 -> loop = 225, closed form = 225
+  [PASS] Geometric sum: sum 2^k, k=0..n-1 = 2^n - 1 -> loop = 31, closed form = 31
+  [PASS] Linear-combination sum: sum (2k+3), k=1..n = 2*sum k + 3n -> loop = 45, closed form = 45
+  [PASS] Empty sum (edge case, n = 0): sums with no terms equal 0
+  Summation rules: Linearity lets you split sums; index shifts re-label terms; the general geometric sum is (r^n - 1)/(r - 1) for r != 1 and n for r = 1. Exact integer arithmetic avoids floating error.
+
+=== ACTIVITY 4: MATRICES (Section 2.6) ===
+  A = [[1,2],[3,4]]   B = [[2,0],[1,2]]
+  C = [[1,1],[0,1]]   I = [[1,0],[0,1]]
+  (indices shown are zero-based in C++, one-based in text)
+
+  Hand-checkable examples:
+    A+B = [[3,2],[4,6]]
+    A*B = [[4,4],[10,8]]
+    B*A = [[2,4],[7,10]]
+
+  [PASS] Matrix addition: (A+B)_ij = a_ij + b_ij; A+B = [[3,2],[4,6]]
+  [PASS] Matrix multiplication: (AB)_ij = sum_k a_ik b_kj; AB = [[4,4],[10,8]]
+  [PASS] Rectangular multiplication example: 2x3 times 3x2: D={{1,2,3},{4,5,6}}, E={{7,8},{9,10},{11,12}}; (DE)_(0,0) = 1*7+2*9+3*11 = 58
+  [PASS] Addition commutative: A+B = B+A
+  [PASS] Addition associative: (A+B)+C = A+(B+C)
+  [PASS] Additive identity: A+0 = A
+  [PASS] Multiplicative identity: AI = IA = A (square case)
+  [PASS] Multiplication associative: (AB)C = A(BC)
+  [PASS] Distributive (left): A(B+C) = AB + AC
+  [PASS] Distributive (right): (A+B)C = AC + BC
+  [PASS] Noncommutativity: AB need not equal BA; AB = [[4,4],[10,8]] but BA = [[2,4],[7,10]]
+  [PASS] Transpose involution: (A^T)^T = A
+  [PASS] Transpose of a product: (AB)^T = B^T A^T
+  [PASS] Boolean product: X (.) Y = OR_k (x_ik AND y_kj) = [[1,1],[1,1]]; ordinary XY = [[2,1],[1,1]] differs, so Boolean != ordinary multiplication
+  Zero-based indexing: C++ entry (i,j) is the textbook's (i+1,j+1); matrices must be rectangular and multiplication needs cols(A) = rows(B).
+
+--- Summary ---
+  Checks passed: 34
+  Checks failed: 0
+Note: finite examples illustrate the properties but do not prove them in general;
+      the definitions and algebraic theorems provide the actual guarantees.
+      Try the self-study edge cases: non-bijective maps, n=0 sums, and ragged matrices.

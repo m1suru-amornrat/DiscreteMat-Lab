@@ -1,0 +1,88 @@
+============================================================
+Lab 2-1 -- Set Operations and Identities (Section 2.2)
+============================================================
+UNIV = {1,2,3,4,5,6}
+A    = {1,2,3}
+B    = {3,4,5}
+C    = {2,4,6}
+Complements are taken relative to UNIV.
+
+--- Computed set operations (hand-checkable examples) ---
+  A U B       = {1,2,3,4,5}
+  A ^ B       = {3}
+  A - B       = {1,2}
+  ~A          = {4,5,6}
+  A symdiff B = {1,2,4,5}
+
+--- Verifying each identity (name + computed LHS/RHS) ---
+  [PASS] Identity: A U {} = A
+          LHS = {1,2,3}
+          RHS = {1,2,3}
+  [PASS] Identity: A ^ UNIV = A
+          LHS = {1,2,3}
+          RHS = {1,2,3}
+  [PASS] Domination: A U UNIV = UNIV
+          LHS = {1,2,3,4,5,6}
+          RHS = {1,2,3,4,5,6}
+  [PASS] Domination: A ^ {} = {}
+          LHS = {}
+          RHS = {}
+  [PASS] Idempotent: A U A = A
+          LHS = {1,2,3}
+          RHS = {1,2,3}
+  [PASS] Idempotent: A ^ A = A
+          LHS = {1,2,3}
+          RHS = {1,2,3}
+  [PASS] Double complement: ~(~A) = A
+          LHS = {1,2,3}
+          RHS = {1,2,3}
+  [PASS] Commutative: A U B = B U A
+          LHS = {1,2,3,4,5}
+          RHS = {1,2,3,4,5}
+  [PASS] Commutative: A ^ B = B ^ A
+          LHS = {3}
+          RHS = {3}
+  [PASS] Associative: (A U B) U C = A U (B U C)
+          LHS = {1,2,3,4,5,6}
+          RHS = {1,2,3,4,5,6}
+  [PASS] Associative: (A ^ B) ^ C = A ^ (B ^ C)
+          LHS = {}
+          RHS = {}
+  [PASS] Distributive: A ^ (B U C) = (A ^ B) U (A ^ C)
+          LHS = {2,3}
+          RHS = {2,3}
+  [PASS] Distributive: A U (B ^ C) = (A U B) ^ (A U C)
+          LHS = {1,2,3,4}
+          RHS = {1,2,3,4}
+  [PASS] De Morgan: ~(A U B) = ~A ^ ~B
+          LHS = {6}
+          RHS = {6}
+  [PASS] De Morgan: ~(A ^ B) = ~A U ~B
+          LHS = {1,2,4,5,6}
+          RHS = {1,2,4,5,6}
+  [PASS] Absorption: A U (A ^ B) = A
+          LHS = {1,2,3}
+          RHS = {1,2,3}
+  [PASS] Absorption: A ^ (A U B) = A
+          LHS = {1,2,3}
+          RHS = {1,2,3}
+  [PASS] Complement: A U ~A = UNIV
+          LHS = {1,2,3,4,5,6}
+          RHS = {1,2,3,4,5,6}
+  [PASS] Complement: A ^ ~A = {}
+          LHS = {}
+          RHS = {}
+  [PASS] Difference: A - B = A ^ ~B
+          LHS = {1,2}
+          RHS = {1,2}
+  [PASS] Symmetric difference: A symdiff B = (A - B) U (B - A)
+          LHS = {1,2,4,5}
+          RHS = {1,2,4,5}
+
+--- Summary ---
+  Checks passed: 21
+  Checks failed: 0
+Note: these PASS results verify the identities ONLY for the finite sets above.
+      A general proof requires showing membership equivalence for an arbitrary x:
+        x in LHS  <=>  x in RHS   (element-chasing argument).
+      Edge cases worth testing yourself: A empty, B disjoint from A, A = B = UNIV.
